@@ -88,6 +88,7 @@
             return;
         }
 
+        // Make the first read alone (not in a Promise.all): it asks the user for the permission once.
         const info = await sdk.cellar.getInfo();
         $("summary").textContent = info.empty
             ? "Your cellar is empty."
@@ -113,6 +114,8 @@
     }
 
     init().catch(error => {
+        // The user refused to give access to the cellar: close the mini app, never ask again in a loop.
+        if (error.code === "PERMISSION_DENIED") return sdk.ui.closeWindow();
         $("summary").textContent = "Something went wrong: " + error.message;
     });
 })();

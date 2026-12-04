@@ -35,7 +35,8 @@ connected account will not see the name and icon update.
 5. **Check**: meta tags present and valid icon, every `sdk` call awaited and in the catalog, `Collection` used
    correctly, empty and error states handled, user data inserted with `textContent` (not `innerHTML`).
 6. **Explain** how to publish it: the page must be served over HTTPS on a domain the user controls, then added
-   in PLOC (Mini apps). See [`structure.md`](structure.md).
+   in PLOC (Mini apps). See [`structure.md`](structure.md). To share it with the community, follow
+   [`gallery.md`](gallery.md).
 
 ## Rules
 
@@ -44,6 +45,8 @@ connected account will not see the name and icon update.
   (`Order`, `Wine`, `Rack`, `Color`, `Period`, `Collection`...): the page would not load.
   See [`../sdk/gotchas.md`](../sdk/gotchas.md#reserved-names).
 - Handle the case where `sdk` is not available (page opened in a normal browser) with a clear message.
+- If the user refuses access (`error.code === "PERMISSION_DENIED"` at startup), close with `sdk.ui.closeWindow()`,
+  and make the first read alone, before any `Promise.all`. See [`structure.md`](structure.md#refused-access).
 - Never put secrets or API keys in the page: it is public once hosted.
 - Do not modify or delete user data without an explicit action from the user, and confirm destructive actions with
   `sdk.dialog.confirm`.

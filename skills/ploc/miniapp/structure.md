@@ -48,11 +48,26 @@ Wrap the page code in an IIFE `(() => { ... })();` so its names cannot collide w
 - Do not load `sdk.js` yourself in the page: the app has already injected it.
 - The SDK is not injected in iframes.
 
+## Refused access
+
+PLOC asks the user before the page reads the cellar. If they refuse, the call throws with
+`error.code === "PERMISSION_DENIED"`:
+
+- at startup, close the mini app with `sdk.ui.closeWindow()`, and never ask again in a loop;
+- make the **first read alone**, before any `Promise.all`: each pending call would ask again after a refusal.
+
+```js
+init().catch(error => {
+    if (error.code === "PERMISSION_DENIED") return sdk.ui.closeWindow();
+    $("summary").textContent = "Something went wrong: " + error.message;
+});
+```
+
 ## Data and state
 
 - Read data with `sdk.cellar.*` (see the catalog). `Collection` rules apply (`.count`, `.toArray()`, no `.length`).
 - Keep the mini app state in `sdk.storage` (shared key/value store synchronized with the cellar). **Prefix keys**
-  with the mini app name (`"tonight.history"`) and keep values small.
+  with the mini app name or gallery slug (`"tonight-pick.history"`) and keep values small.
 - Use `localStorage` only for purely local UI preferences.
 - Cache what is expensive (for example lookups per wine) in a `Map` instead of calling the SDK in a loop.
 
@@ -62,7 +77,8 @@ Any static HTTPS host works (GitHub Pages, Netlify, Cloudflare Pages, a personal
 adds in PLOC. The page is public to anyone who has the URL: **no secrets, no private data in the files**; the cellar
 data only reaches the page through the SDK, inside the app.
 
-Public mini apps shared by the community: <https://github.com/PLOC-app/ploc-miniapps>.
+Public mini apps shared by the community: <https://github.com/PLOC-app/ploc-miniapps>. To add one to that gallery,
+see [`gallery.md`](gallery.md).
 
 ## Testing
 
