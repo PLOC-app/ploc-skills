@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="ploc:name" content="Cave 3D">
 <meta name="ploc:icon" content="cube-3d">
+<meta name="description" content="3D view of your racks, with a demo cellar outside PLOC.">
+<meta name="author" content="PLOC-app">
+<meta name="ploc:version" content="1.0.1">
+<meta name="ploc:category" content="cellar">
+<meta name="ploc:permissions" content="read">
 <title>Cave 3D</title>
 <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -102,6 +107,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
+(() => {
 const DEFAULT_COLOR = "#7b2d42";
 const GRID_DIRECTION = { REVERSE_X: 2, REVERSE_Y: 3, REVERSE_XY: 4 };
 
@@ -380,6 +386,8 @@ async function init() {
     try {
         racks = typeof sdk === "undefined" ? demoRacks() : await loadRacksFromSdk();
     } catch (e) {
+        // The user refused to give access to the cellar: nothing to show, close the mini app.
+        if (e.code === "PERMISSION_DENIED") return sdk.ui.closeWindow();
         $("message").textContent = "Impossible de lire la cave : " + e.message;
         return;
     }
@@ -398,6 +406,7 @@ async function init() {
 }
 
 init();
+})();
 </script>
 </body>
 </html>
