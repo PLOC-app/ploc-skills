@@ -4,7 +4,7 @@ A script is plain JavaScript run by the PLOC app. `sdk` is already defined (do n
 async context (top-level `await` works), and **what the script `return`s is its result**.
 
 **Always read [`../sdk/GUIDE.md`](../sdk/GUIDE.md) first**: its catalog tells you which methods exist, and
-[`../sdk/gotchas.md`](../sdk/gotchas.md) lists the usual mistakes (`Collection` has no `.length`, `await` everything, `return` arrays with `.toArray()`).
+[`../sdk/gotchas.md`](../sdk/gotchas.md) lists the usual mistakes (`await` everything, `return` arrays with `.toArray()`).
 
 ## Workflow
 
@@ -33,7 +33,7 @@ More about the environment: [`runtime.md`](runtime.md).
 
 ## Fixing an existing script
 
-Check, in this order: method names against the catalog, missing `await`, `.length` on a `Collection`, missing
+Check, in this order: method names against the catalog, missing `await`, missing
 `return`, unchecked `null` results, wrong argument shape (ids vs Collection, see gotchas).
 
 ## Examples

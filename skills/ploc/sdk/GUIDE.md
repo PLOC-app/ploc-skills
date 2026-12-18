@@ -8,7 +8,7 @@ change the cellar and drive the app. The app injects the SDK: nothing to install
 1. **Never invent an API.** Every method you use must exist in [`catalog.json`](catalog.json)
    (key `service.method`, with `desc`, `params` and a ready-to-paste `snippet`). Search it before writing code.
 2. Read [`gotchas.md`](gotchas.md) before writing code. It lists the mistakes models make most
-   (`Collection` has no `.length`, `await` everywhere, etc.).
+   (`await` everywhere, `Collection` helpers, etc.).
 3. For models and their relations (Wine, Rack, Order, TastingNotes...), read [`data-model.md`](data-model.md).
 4. For exact field names and signatures, read [`sdk.d.ts`](sdk.d.ts) (TypeScript declarations;
    `sdk-scripts.d.ts` types the `sdk` instance injected in scripts and mini apps). Do not rely on anything that is in neither the catalog

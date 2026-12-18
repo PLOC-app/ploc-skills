@@ -15,7 +15,7 @@ Start with `skills/ploc/SKILL.md`: it explains how to choose between a script an
 
 1. Read `skills/ploc/sdk/GUIDE.md`, then the guide that matches the task.
 2. Use only methods listed in `skills/ploc/sdk/catalog.json`. Never invent an API.
-3. Read `skills/ploc/sdk/gotchas.md` before writing code (`Collection` has no `.length`, `await` every call).
+3. Read `skills/ploc/sdk/gotchas.md` before writing code (`await` every call, `Collection` helpers).
 4. In a script and in a mini app, `sdk` is injected by the app: never declare it.
 5. A mini app must define `ploc:name` and `ploc:icon` meta tags; the icon is a name from
    `skills/ploc/miniapp/icons.md`.
