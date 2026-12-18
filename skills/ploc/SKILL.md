@@ -27,7 +27,7 @@ app. The app injects the `sdk` object: never declare it.
 Before writing any code that calls `sdk.*`, read [`sdk/GUIDE.md`](sdk/GUIDE.md). Rules that apply to everything:
 
 1. **Never invent an API.** Use only methods listed in [`sdk/catalog.json`](sdk/catalog.json).
-2. Read [`sdk/gotchas.md`](sdk/gotchas.md): `Collection` has no `.length`, `await` every call, return plain data.
+2. Read [`sdk/gotchas.md`](sdk/gotchas.md): `await` every call, return plain data.
 3. Models and relations: [`sdk/data-model.md`](sdk/data-model.md). Exact fields and signatures:
    [`sdk/sdk.d.ts`](sdk/sdk.d.ts).
 4. `sdk` is injected in scripts and in mini apps: do not write `const sdk` or `new SDK(...)`.

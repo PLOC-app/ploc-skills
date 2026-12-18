@@ -59,6 +59,9 @@ Fields: `date`, `note`, `mood`, `comments`, `place`, `meals`, `people`, `vintage
 Helpers: `getRackItem(row, column)`, `addRackItemAt(row, column, wine?)`, `findRackItemByQrCode`, `findRackItemByTag`,
 `populateRackItems()`, `isValidPosition(row, column)`.
 
+The model lists (`orders`, `documents`, `rackItems`, `tastingNotes`, `intervals`) are Collections, see
+[`gotchas.md`](gotchas.md).
+
 `RackItem` is one slot: `row`, `column`, `wine`, `rack`, `tags`, `qrCode`, `shape`, `display`.
 `isEmpty()` / `isNotEmpty()`, `consume()` (take the bottle out), `store(wine)` (put a saved wine in).
 Rack positions are **0-based** (`0 <= row < rows`): `addRackItemAt` throws on an invalid position, so check `isValidPosition` first.

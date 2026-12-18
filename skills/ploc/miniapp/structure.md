@@ -65,7 +65,7 @@ init().catch(error => {
 
 ## Data and state
 
-- Read data with `sdk.cellar.*` (see the catalog). `Collection` rules apply (`.count`, `.toArray()`, no `.length`).
+- Read data with `sdk.cellar.*` (see the catalog). `Collection` rules apply (see the gotchas).
 - Keep the mini app state in `sdk.storage` (shared key/value store synchronized with the cellar). **Prefix keys**
   with the mini app name or gallery slug (`"tonight-pick.history"`) and keep values small.
 - Use `localStorage` only for purely local UI preferences.

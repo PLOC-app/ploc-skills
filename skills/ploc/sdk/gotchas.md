@@ -4,17 +4,16 @@ Mistakes to avoid when writing PLOC code.
 
 ## Collections
 
-`getAll()` and `find()` return a `Collection`, not an array.
+`getAll()`, `find()` and the model lists (`rack.rackItems`, `wine.orders`...) are a `Collection`: an **array with
+helpers**. `length`, `[0]`, `reduce`, `slice`, `some` work as on any array; `count`, `isEmpty`, `first`, `last`,
+`filterBy`, `sortBy` and `toArray()` are added.
 
-| Do | Don't |
-|---|---|
-| `wines.count` | `wines.length` (undefined) |
-| `wines.isEmpty` | `wines.length === 0` |
-| `wines.first` / `wines.last` / `wines.at(-1)` | `wines[0]` |
-| `wines.toArray()` | spreading or `Array.from` is fine, but `toArray()` is the idiom |
-| `for (const w of wines)` | works (iterable) |
-
-- `map` and `filter` return a **Collection**, not an array. End with `.toArray()` before `return`ing or JSON-ing it.
+- `map`, `filter` and `slice` return a **Collection**. Use `.toArray()` when you need a plain array.
+- `sort`, `reverse` and `splice` change the list itself; `sortBy` returns a copy.
+- A model list is `null` or `undefined` when there is none: `wine.orders ?? []`. An array you assign yourself
+  (`rack.rackItems = [...]`) stays a plain array, without the helpers.
+- Older app versions have a `Collection` without array access and plain arrays as model lists. For code that must run
+  there, use `count`, `toArray()` on results, and only array methods on model lists.
 - `find(param)` takes a string or an object, and returns a `Collection` (`findFirst` returns the first item or `null`).
   - `wine`, `tastingNotes` and `rack`: a string is a **search text**, matched like the app's search field
     (`find("grand")`: case-insensitive, `find("")` returns everything), and `{ query }` is the object form.
@@ -25,9 +24,9 @@ Mistakes to avoid when writing PLOC code.
     every item is returned**. Only use the keys listed above.
   - Anything else than a text search: use `getAll()` then `filter` / `filterBy` in JavaScript.
   - Anything else than a string or an object throws an `SDKError` (`INVALID_PARAMS`).
-- Useful helpers: `filterBy(prop, value, { ignoreCase, mode })`, `find(prop, value)`, `sortBy(prop, "asc" | "desc")`.
+- Useful helpers: `filterBy(prop, value, { ignoreCase, mode })`, `find(prop, value)` (or `find(fn)`),
+  `sortBy(prop, "asc" | "desc")`.
   `prop` accepts a dotted path (`"color.name"`).
-- Methods such as `reduce`, `some`, `slice` do not exist: call `.toArray()` first.
 
 ```js
 const wines = await sdk.cellar.wine.getAll();
@@ -51,8 +50,8 @@ return wines.filter(w => w.bottles > 0).sortBy("vintage", "desc").map(w => w.nam
     `csv.createFiles`, `pdf.createFile`, `backup.createBackupFile`...) may also return `null` when the app returns
     nothing: always test the result before using it.
 - `findFirst` returns `null` when nothing matches.
-- `pdf.createFile(ids)` expects an **array of ids**, not a Collection (a Collection would print everything):
-  `wines.toArray().map(w => w.id)`.
+- `pdf.createFile(ids)` takes ids (or objects with an `id`). On older app versions a Collection prints
+  everything: pass `wines.toArray().map(w => w.id)`.
 - `ui.shareFiles` takes a path or an array of paths.
 - `ui.openWine` takes an id or `{ id }`.
 
