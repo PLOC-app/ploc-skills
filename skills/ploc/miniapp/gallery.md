@@ -11,7 +11,7 @@ request. A maintainer reviews the code. Once merged, the gallery publishes it at
 
 ## Header
 
-All these `<meta>` tags go in the `<head>`, with `<html lang="...">` and the viewport tag:
+All these `<meta>` tags go in the `<head>`, with the viewport tag and `<html lang="...">` (**required**, see below):
 
 ```html
 <meta name="ploc:name" content="Wine quiz">                <!-- 40 characters max -->
@@ -22,6 +22,20 @@ All these `<meta>` tags go in the `<head>`, with `<html lang="...">` and the vie
 <meta name="ploc:category" content="fun">                  <!-- dashboard, cellar, tasting, discovery, organization, tools, fun, misc -->
 <meta name="ploc:permissions" content="read">              <!-- write if it saves, deletes, consumes, restores... -->
 ```
+
+### Language
+
+The gallery shows the languages of each mini app, and its checks reject a missing or invalid code.
+
+- `<html lang="fr">`: the language the page is written in. The template says `en`: change it to match the UI.
+- Only if the mini app is translated, add every language it supports, including the one of `<html lang>`:
+
+```html
+<meta name="ploc:languages" content="fr, en, de">
+```
+
+This tag only feeds the gallery. The page chooses the language to display itself: see
+[`ui-guidelines.md`](ui-guidelines.md#language).
 
 ## Rules
 
@@ -35,4 +49,4 @@ All these `<meta>` tags go in the `<head>`, with `<html lang="...">` and the vie
   cellar data to a third party.
 - No secrets or personal data. Pin the exact version of any library loaded from a CDN, and prefer local files.
 - Without `sdk` (normal browser), say so clearly, ideally with demo data.
-- No build step; 1 MB maximum for the folder; optional `preview.png` (300 KB max).
+- No build step; 2 MB maximum for the folder; optional `preview.png` (300 KB max).

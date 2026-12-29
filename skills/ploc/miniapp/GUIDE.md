@@ -32,10 +32,11 @@ connected account will not see the name and icon update.
    Keep it **a single HTML file** with inline CSS and JS unless the user already has a project.
 4. **Write the page** following [`structure.md`](structure.md) and
    [`ui-guidelines.md`](ui-guidelines.md).
-5. **Check**: meta tags present and valid icon, every `sdk` call awaited and in the catalog, `Collection` used
-   correctly, empty and error states handled, user data inserted with `textContent` (not `innerHTML`).
+5. **Check**: meta tags present and valid icon, `<html lang>` matching the language of the UI, every `sdk` call awaited
+   and in the catalog, `Collection` used correctly, empty and error states handled, user data inserted with
+   `textContent` (not `innerHTML`).
 6. **Explain** how to publish it: the page must be served over HTTPS on a domain the user controls, then added
-   in PLOC (Mini apps). See [`structure.md`](structure.md). To share it with the community, follow
+   in PLOC (menu, then Services > Mini-apps). See [`structure.md`](structure.md). To share it with the community, follow
    [`gallery.md`](gallery.md).
 
 ## Rules
