@@ -17,7 +17,35 @@ A mini app should feel at home next to the PLOC app.
 - Wine-themed accent (the examples use `#7b2d42`), light card surfaces with rounded corners (12 px) and a soft shadow.
 - **Support dark mode** with `prefers-color-scheme` and CSS variables (see the template). Never hardcode text
   colors on a variable background.
-- Language: write the UI in the user's language. Strings in one place, so they are easy to translate.
+
+## Language
+
+- Write the UI in the user's language, and set `<html lang="...">` to it. Keep the strings in one place, so they are
+  easy to translate.
+- Translate the mini app only if the user asks for it. Then follow the language of PLOC, and fall back to the default
+  language of the page (the one of `<html lang>`):
+
+```js
+const STRINGS = { fr: { title: "Ma cave" }, en: { title: "My cellar" } };
+const DEFAULT_LANG = "en";   // same as <html lang>
+
+async function pickLanguage() {
+    let code = navigator.language;   // outside PLOC, or if PLOC does not answer
+    try {
+        // PLOC returns "fr", "en", "de", "es", "it" or "pt".
+        if (typeof sdk !== "undefined" && !sdk.isMock) code = (await sdk.app.getInfo()).language || code;
+    } catch (e) { /* keep the language of the browser */ }
+    const lang = (code || "").slice(0, 2).toLowerCase();
+    return STRINGS[lang] ? lang : DEFAULT_LANG;
+}
+
+async function init() {
+    // First, before checking that `sdk` is available, so that message is translated too.
+    const lang = await pickLanguage();
+    document.documentElement.lang = lang;
+    // ... then the rest of init(), with the texts of STRINGS[lang]
+}
+```
 
 ## Feedback
 

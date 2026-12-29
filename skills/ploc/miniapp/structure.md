@@ -30,7 +30,8 @@ See [`template.html`](template.html). Required parts:
 
 1. `<meta name="viewport" ... viewport-fit=cover>` for mobile.
 2. `ploc:name` and `ploc:icon` meta tags (see [`icons.md`](icons.md)).
-3. An `init()` that checks `sdk` is available, loads data, renders, and catches errors.
+3. `<html lang="...">` set to the language of the UI (see [`ui-guidelines.md`](ui-guidelines.md#language)).
+4. An `init()` that checks `sdk` is available, loads data, renders, and catches errors.
 
 Wrap the page code in an IIFE `(() => { ... })();` so its names cannot collide with the SDK globals (see below).
 
