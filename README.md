@@ -1,5 +1,7 @@
 # ploc-skills
 
+🌐 **English** | [Français](README.fr.md)
+
 [![Release](https://img.shields.io/github/v/release/PLOC-app/ploc-skills)](https://github.com/PLOC-app/ploc-skills/releases/latest)
 
 A skill that helps an AI assistant write **scripts** and **mini apps** for [PLOC](https://www.ploc.co), the wine
